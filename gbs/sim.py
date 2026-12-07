@@ -81,6 +81,8 @@ def simulate(fleet: Fleet, berths: list[Berth], stopped: np.ndarray, policy: Pol
         while free and queue:
             q = np.array(sorted(queue, key=lambda i: (fleet.arrival_h[i], i)))
             pressed = q[deadline[q] <= t] if deadline is not None else q[:0]
+            if not pressed.size and hasattr(policy, "observe"):
+                policy.observe(t, free_at, active_to, stopped, entry, deadline, berthed < 0)
             i = int(pressed[np.argmin(deadline[pressed])]) if pressed.size else int(policy(t, q, fleet))
             queue.remove(i)
             b = free.pop(0)
