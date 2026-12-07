@@ -105,6 +105,10 @@ def run_calibration() -> None:
 
 def main(argv: list[str]) -> None:
     cmd = argv[0] if argv else "calibrate"
+    if cmd == "experiments":
+        from . import experiments
+        experiments.run_all(argv[1] if len(argv) > 1 else "all")
+        return
     {"prepare": prepare, "calibrate": run_calibration}[cmd]()
 
 
