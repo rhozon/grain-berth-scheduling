@@ -64,3 +64,16 @@ def test_rain_gap_filled_and_flagged():
     out = data.fill_rain(primary, backup, clim)
     assert list(out["mm"]) == [0.0, 2.0, 1.0, 0.3, 0.0, 0.0]
     assert list(out["filled"]) == [False, True, True, True, False, False]
+
+
+def test_climatology_draw_keeps_wet_share_and_uses_fit_years_only():
+    fit = pd.date_range("2020-01-01", "2020-01-31 23:00", freq="h")
+    test = pd.date_range("2022-01-01", "2022-01-31 23:00", freq="h")
+    rng = np.random.default_rng(1)
+    fit_mm = np.where(rng.random(len(fit)) < 0.25, 5.0, 0.0)
+    s = pd.concat([pd.Series(fit_mm, index=fit), pd.Series(10.0, index=test)])
+    idx = pd.date_range("2021-01-01", "2021-01-31 23:00", freq="h")
+    c = data.climatology(idx, s, fit_years=range(2018, 2022), seed=0)
+    assert c.notna().all()
+    assert set(np.unique(c)) <= {0.0, 5.0}
+    assert abs((c >= 0.2).mean() - 0.25) < 0.05

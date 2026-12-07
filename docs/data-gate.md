@@ -48,5 +48,5 @@ All within 2%. Gate passed.
 ## Rain
 
 INMET automatic station A873 (Morretes), 29 km from the port, hourly 2018-2024; gaps filled from A851 (Itapoá, 64 km),
-then from the A873 mean by month and hour. Share of primary hours missing: 2018 17.8%, 2019 0%, 2020 3.2%, 2021 15.8%,
+then from an A873 hour of 2018-2021 drawn at the same month and hour of day. Share of primary hours missing: 2018 17.8%, 2019 0%, 2020 3.2%, 2021 15.8%,
 2022 27.2%, 2023 0.5%, 2024 1.0%.

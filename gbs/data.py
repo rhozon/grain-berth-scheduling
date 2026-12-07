@@ -144,9 +144,17 @@ def load_rain(raw_dir: Path | None = None, station: str = "A873", backup: str = 
     return fill_rain(p, b, climatology(idx, p))
 
 
-def climatology(idx: pd.DatetimeIndex, s: pd.Series) -> pd.Series:
-    """Mean rain of s by (month, hour of day), evaluated on idx."""
+def climatology(idx: pd.DatetimeIndex, s: pd.Series, fit_years=range(2018, 2022), seed: int = 0) -> pd.Series:
+    """For each hour of idx, a rain value drawn from the observed hours of s in the same (month, hour of day),
+    fit years only, with a fixed seed. A draw keeps the share of wet hours; a mean would turn many gap hours
+    into rain hours."""
     d = s.dropna()
-    m = d.groupby([d.index.month, d.index.hour]).mean()
-    key = pd.MultiIndex.from_arrays([idx.month, idx.hour])
-    return pd.Series(m.reindex(key).to_numpy(), index=idx)
+    d = d[d.index.year.isin(list(fit_years))]
+    pools = {k: g.to_numpy() for k, g in d.groupby([d.index.month, d.index.hour])}
+    rng = np.random.default_rng(seed)
+    out = np.full(len(idx), np.nan)
+    for i, (m, h) in enumerate(zip(idx.month, idx.hour)):
+        pool = pools.get((m, h))
+        if pool is not None:
+            out[i] = pool[rng.integers(len(pool))]
+    return pd.Series(out, index=idx)
