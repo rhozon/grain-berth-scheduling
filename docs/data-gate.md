@@ -2,7 +2,7 @@
 
 The official ANTAQ download hosts were offline on 7 December 2026 (`web.antaq.gov.br` HTTP 522, `ea.antaq.gov.br` HTTP 502,
 `web3.antaq.gov.br` no longer resolves). The raw ANTAQ tables were read instead from the mirror published with
-Pacheco et al. (2026), Zenodo record 20549767 (doi:10.5281/zenodo.20549160, CC-BY-4.0), which redistributes them unmodified.
+Pacheco (2026), Zenodo record 20549767 (doi:10.5281/zenodo.20549160, CC-BY-4.0), which redistributes them unmodified.
 `tools/fetch_antaq.py` reads only the needed members of that archive.
 
 ## Fields

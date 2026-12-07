@@ -1,6 +1,6 @@
 """Fetch the ANTAQ berthing tables 2018-2024 from the Zenodo mirror without downloading the whole 5.5 GB archive.
 
-The official ANTAQ download host was offline in December 2026. The mirror (Pacheco et al. 2026,
+The official ANTAQ download host was offline in December 2026. The mirror (Pacheco 2026,
 doi:10.5281/zenodo.20549160, CC-BY-4.0) redistributes the raw ANTAQ tables unmodified; only the
 members listed in WANT are read, through HTTP range requests on the zip.
 
