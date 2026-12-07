@@ -42,6 +42,8 @@ class SimResult:
     berth: np.ndarray
     cap_violations: int = 0
     cap_breached_by_readiness: int = 0
+    cap_violated: np.ndarray | None = None
+    late_ready: np.ndarray | None = None
     order: list = field(default_factory=list)
 
 
@@ -102,7 +104,8 @@ def simulate(fleet: Fleet, berths: list[Berth], stopped: np.ndarray, policy: Pol
     wait = berthed - fleet.arrival_h
     res = SimResult(wait_h=wait, berthed_h=berthed, done_h=done, berth=where, order=seq)
     if deadline is not None:
-        late_ready = fleet.ready_h > deadline
-        res.cap_breached_by_readiness = int(late_ready.sum())
-        res.cap_violations = int((berthed > np.maximum(deadline, fleet.ready_h)).sum())
+        res.late_ready = fleet.ready_h > deadline
+        res.cap_violated = berthed > np.maximum(deadline, fleet.ready_h)
+        res.cap_breached_by_readiness = int(res.late_ready.sum())
+        res.cap_violations = int(res.cap_violated.sum())
     return res

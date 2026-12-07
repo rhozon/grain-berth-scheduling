@@ -31,6 +31,10 @@ def _d(x) -> float:
     return float(x) / 24.0
 
 
+def _count(flags: np.ndarray | None, s: np.ndarray) -> int:
+    return 0 if flags is None else int(np.asarray(flags, bool)[s].sum())
+
+
 def metrics(res: sim.SimResult, fcfs: sim.SimResult, ceiling: sim.SimResult | None = None,
             sel: np.ndarray | None = None) -> dict:
     s = np.ones(len(res.wait_h), bool) if sel is None else np.asarray(sel, bool)
@@ -42,7 +46,7 @@ def metrics(res: sim.SimResult, fcfs: sim.SimResult, ceiling: sim.SimResult | No
            "ship_days_saved": _d(f.sum() - w.sum()),
            "n_worse_than_fcfs": int(hit.sum()), "mean_worsening_d": _d(worse[hit].mean()) if hit.any() else 0.0,
            "share_of_ceiling_gain": None,
-           "cap_violations": int(res.cap_violations), "cap_breached_by_readiness": int(res.cap_breached_by_readiness)}
+           "cap_violations": _count(res.cap_violated, s), "cap_breached_by_readiness": _count(res.late_ready, s)}
     if ceiling is not None:
         room = f.mean() - ceiling.wait_h[s].astype(float).mean()
         out["share_of_ceiling_gain"] = float((f.mean() - w.mean()) / room) if room > MIN_ROOM_H else None

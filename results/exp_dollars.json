@@ -8,212 +8,212 @@
   {
    "k": "0",
    "rule": "spt",
-   "ship_days_saved_per_year": -0.9166666666666666,
-   "usd_low": -9166.666666666666,
-   "usd_high": -22916.666666666664
+   "ship_days_saved_per_year": -1.3333333333333333,
+   "usd_low": -13333.333333333332,
+   "usd_high": -33333.33333333333
   },
   {
    "k": "0",
    "rule": "max_tons",
-   "ship_days_saved_per_year": 4.763888888888888,
-   "usd_low": 47638.88888888888,
-   "usd_high": 119097.2222222222
+   "ship_days_saved_per_year": 4.416666666666667,
+   "usd_low": 44166.66666666667,
+   "usd_high": 110416.66666666667
   },
   {
    "k": "0",
    "rule": "ready_first",
-   "ship_days_saved_per_year": 3.902777777777778,
-   "usd_low": 39027.77777777778,
-   "usd_high": 97569.44444444445
+   "ship_days_saved_per_year": 4.680555555555555,
+   "usd_low": 46805.555555555555,
+   "usd_high": 117013.88888888889
   },
   {
    "k": "0",
    "rule": "rl",
-   "ship_days_saved_per_year": 1.7083333333333333,
-   "usd_low": 17083.333333333332,
-   "usd_high": 42708.33333333333
+   "ship_days_saved_per_year": 3.4444444444444446,
+   "usd_low": 34444.444444444445,
+   "usd_high": 86111.11111111111
   },
   {
    "k": "0",
    "rule": "rolling_none",
-   "ship_days_saved_per_year": 1.027777777777778,
-   "usd_low": 10277.77777777778,
-   "usd_high": 25694.44444444445
+   "ship_days_saved_per_year": 1.1111111111111112,
+   "usd_low": 11111.111111111111,
+   "usd_high": 27777.777777777777
   },
   {
    "k": "0",
    "rule": "rolling_perfect",
-   "ship_days_saved_per_year": 1.3333333333333333,
-   "usd_low": 13333.333333333332,
-   "usd_high": 33333.33333333333
+   "ship_days_saved_per_year": 0.625,
+   "usd_low": 6250.0,
+   "usd_high": 15625.0
   },
   {
    "k": "0",
    "rule": "ceiling",
-   "ship_days_saved_per_year": 2.111111111111111,
-   "usd_low": 21111.111111111113,
-   "usd_high": 52777.77777777778
+   "ship_days_saved_per_year": 1.5277777777777777,
+   "usd_low": 15277.777777777777,
+   "usd_high": 38194.444444444445
   },
   {
    "k": "3",
    "rule": "spt",
-   "ship_days_saved_per_year": 12.388888888888888,
-   "usd_low": 123888.88888888888,
-   "usd_high": 309722.2222222222
+   "ship_days_saved_per_year": 11.805555555555555,
+   "usd_low": 118055.55555555555,
+   "usd_high": 295138.8888888889
   },
   {
    "k": "3",
    "rule": "max_tons",
-   "ship_days_saved_per_year": -12.222222222222221,
-   "usd_low": -122222.22222222222,
-   "usd_high": -305555.55555555556
+   "ship_days_saved_per_year": -13.263888888888888,
+   "usd_low": -132638.88888888888,
+   "usd_high": -331597.2222222222
   },
   {
    "k": "3",
    "rule": "ready_first",
-   "ship_days_saved_per_year": 4.902777777777778,
-   "usd_low": 49027.777777777774,
-   "usd_high": 122569.44444444444
+   "ship_days_saved_per_year": 5.013888888888888,
+   "usd_low": 50138.88888888888,
+   "usd_high": 125347.2222222222
   },
   {
    "k": "3",
    "rule": "rl",
-   "ship_days_saved_per_year": -8.680555555555555,
-   "usd_low": -86805.55555555555,
-   "usd_high": -217013.88888888888
+   "ship_days_saved_per_year": -3.9166666666666665,
+   "usd_low": -39166.666666666664,
+   "usd_high": -97916.66666666666
   },
   {
    "k": "3",
    "rule": "rolling_none",
-   "ship_days_saved_per_year": 3.263888888888889,
-   "usd_low": 32638.888888888887,
-   "usd_high": 81597.22222222222
+   "ship_days_saved_per_year": 2.444444444444444,
+   "usd_low": 24444.44444444444,
+   "usd_high": 61111.1111111111
   },
   {
    "k": "3",
    "rule": "rolling_perfect",
-   "ship_days_saved_per_year": 4.069444444444445,
-   "usd_low": 40694.444444444445,
-   "usd_high": 101736.11111111111
+   "ship_days_saved_per_year": 3.3055555555555554,
+   "usd_low": 33055.555555555555,
+   "usd_high": 82638.88888888889
   },
   {
    "k": "3",
    "rule": "ceiling",
-   "ship_days_saved_per_year": 15.097222222222221,
-   "usd_low": 150972.22222222222,
-   "usd_high": 377430.55555555556
+   "ship_days_saved_per_year": 15.083333333333334,
+   "usd_low": 150833.33333333334,
+   "usd_high": 377083.3333333334
   },
   {
    "k": "7",
    "rule": "spt",
-   "ship_days_saved_per_year": 59.81944444444445,
-   "usd_low": 598194.4444444445,
-   "usd_high": 1495486.1111111112
+   "ship_days_saved_per_year": 59.486111111111114,
+   "usd_low": 594861.1111111111,
+   "usd_high": 1487152.7777777778
   },
   {
    "k": "7",
    "rule": "max_tons",
-   "ship_days_saved_per_year": -24.847222222222225,
-   "usd_low": -248472.22222222225,
-   "usd_high": -621180.5555555556
+   "ship_days_saved_per_year": -27.805555555555557,
+   "usd_low": -278055.55555555556,
+   "usd_high": -695138.8888888889
   },
   {
    "k": "7",
    "rule": "ready_first",
-   "ship_days_saved_per_year": -6.819444444444444,
-   "usd_low": -68194.44444444444,
-   "usd_high": -170486.1111111111
+   "ship_days_saved_per_year": -4.944444444444445,
+   "usd_low": -49444.444444444445,
+   "usd_high": -123611.11111111111
   },
   {
    "k": "7",
    "rule": "rl",
-   "ship_days_saved_per_year": 5.583333333333333,
-   "usd_low": 55833.33333333333,
-   "usd_high": 139583.3333333333
+   "ship_days_saved_per_year": 52.59722222222222,
+   "usd_low": 525972.2222222222,
+   "usd_high": 1314930.5555555555
   },
   {
    "k": "7",
    "rule": "rolling_none",
-   "ship_days_saved_per_year": 33.208333333333336,
-   "usd_low": 332083.3333333334,
-   "usd_high": 830208.3333333334
+   "ship_days_saved_per_year": 34.59722222222222,
+   "usd_low": 345972.2222222222,
+   "usd_high": 864930.5555555555
   },
   {
    "k": "7",
+   "rule": "rolling_perfect",
+   "ship_days_saved_per_year": 38.51388888888889,
+   "usd_low": 385138.88888888893,
+   "usd_high": 962847.2222222224
+  },
+  {
+   "k": "7",
+   "rule": "ceiling",
+   "ship_days_saved_per_year": 69.125,
+   "usd_low": 691250.0,
+   "usd_high": 1728125.0
+  },
+  {
+   "k": "14",
+   "rule": "spt",
+   "ship_days_saved_per_year": 92.08333333333333,
+   "usd_low": 920833.3333333333,
+   "usd_high": 2302083.333333333
+  },
+  {
+   "k": "14",
+   "rule": "max_tons",
+   "ship_days_saved_per_year": -81.31944444444444,
+   "usd_low": -813194.4444444444,
+   "usd_high": -2032986.111111111
+  },
+  {
+   "k": "14",
+   "rule": "ready_first",
+   "ship_days_saved_per_year": -38.86111111111111,
+   "usd_low": -388611.11111111107,
+   "usd_high": -971527.7777777776
+  },
+  {
+   "k": "14",
+   "rule": "rl",
+   "ship_days_saved_per_year": -14.319444444444445,
+   "usd_low": -143194.44444444444,
+   "usd_high": -357986.1111111111
+  },
+  {
+   "k": "14",
+   "rule": "rolling_none",
+   "ship_days_saved_per_year": -11.708333333333334,
+   "usd_low": -117083.33333333334,
+   "usd_high": -292708.3333333334
+  },
+  {
+   "k": "14",
    "rule": "rolling_perfect",
    "ship_days_saved_per_year": 37.666666666666664,
    "usd_low": 376666.6666666666,
    "usd_high": 941666.6666666666
   },
   {
-   "k": "7",
-   "rule": "ceiling",
-   "ship_days_saved_per_year": 70.41666666666667,
-   "usd_low": 704166.6666666667,
-   "usd_high": 1760416.6666666667
-  },
-  {
-   "k": "14",
-   "rule": "spt",
-   "ship_days_saved_per_year": 110.55555555555556,
-   "usd_low": 1105555.5555555555,
-   "usd_high": 2763888.888888889
-  },
-  {
-   "k": "14",
-   "rule": "max_tons",
-   "ship_days_saved_per_year": -83.125,
-   "usd_low": -831250.0,
-   "usd_high": -2078125.0
-  },
-  {
-   "k": "14",
-   "rule": "ready_first",
-   "ship_days_saved_per_year": -41.875,
-   "usd_low": -418750.0,
-   "usd_high": -1046875.0
-  },
-  {
-   "k": "14",
-   "rule": "rl",
-   "ship_days_saved_per_year": 30.805555555555557,
-   "usd_low": 308055.55555555556,
-   "usd_high": 770138.8888888889
-  },
-  {
-   "k": "14",
-   "rule": "rolling_none",
-   "ship_days_saved_per_year": 15.902777777777779,
-   "usd_low": 159027.77777777778,
-   "usd_high": 397569.44444444444
-  },
-  {
-   "k": "14",
-   "rule": "rolling_perfect",
-   "ship_days_saved_per_year": 56.02777777777778,
-   "usd_low": 560277.7777777778,
-   "usd_high": 1400694.4444444445
-  },
-  {
    "k": "14",
    "rule": "ceiling",
-   "ship_days_saved_per_year": 138.43055555555557,
-   "usd_low": 1384305.5555555557,
-   "usd_high": 3460763.8888888895
+   "ship_days_saved_per_year": 126.04166666666667,
+   "usd_low": 1260416.6666666667,
+   "usd_high": 3151041.666666667
   },
   {
    "k": "inf",
    "rule": "spt",
-   "ship_days_saved_per_year": 696.0694444444445,
-   "usd_low": 6960694.444444445,
-   "usd_high": 17401736.111111112
+   "ship_days_saved_per_year": 634.8472222222223,
+   "usd_low": 6348472.222222223,
+   "usd_high": 15871180.555555558
   },
   {
    "k": "inf",
    "rule": "max_tons",
-   "ship_days_saved_per_year": -227.08333333333334,
-   "usd_low": -2270833.3333333335,
-   "usd_high": -5677083.333333334
+   "ship_days_saved_per_year": -257.47222222222223,
+   "usd_low": -2574722.2222222225,
+   "usd_high": -6436805.555555556
   },
   {
    "k": "inf",
@@ -225,30 +225,30 @@
   {
    "k": "inf",
    "rule": "rl",
-   "ship_days_saved_per_year": 306.7916666666667,
-   "usd_low": 3067916.666666667,
-   "usd_high": 7669791.666666667
+   "ship_days_saved_per_year": 145.125,
+   "usd_low": 1451250.0,
+   "usd_high": 3628125.0
   },
   {
    "k": "inf",
    "rule": "rolling_none",
-   "ship_days_saved_per_year": 593.2222222222223,
-   "usd_low": 5932222.222222223,
-   "usd_high": 14830555.555555558
+   "ship_days_saved_per_year": 524.5416666666666,
+   "usd_low": 5245416.666666666,
+   "usd_high": 13113541.666666666
   },
   {
    "k": "inf",
    "rule": "rolling_perfect",
-   "ship_days_saved_per_year": 743.0833333333334,
-   "usd_low": 7430833.333333334,
-   "usd_high": 18577083.333333336
+   "ship_days_saved_per_year": 664.0138888888889,
+   "usd_low": 6640138.888888889,
+   "usd_high": 16600347.222222222
   },
   {
    "k": "inf",
    "rule": "ceiling",
-   "ship_days_saved_per_year": 782.75,
-   "usd_low": 7827500.0,
-   "usd_high": 19568750.0
+   "ship_days_saved_per_year": 732.5416666666666,
+   "usd_low": 7325416.666666666,
+   "usd_high": 18313541.666666664
   }
  ]
 }

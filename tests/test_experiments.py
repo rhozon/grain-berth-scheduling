@@ -58,3 +58,30 @@ def test_harvest_stop_share_ranks_by_harvest_months_only():
     m[(idx.year == 2019) & (idx.month == 4) & (idx.day <= 10)] = True
     s = ex.harvest_stop_share(m, idx)
     assert s[2019] > s[2018] == 0.0
+
+
+def test_cap_violations_counted_on_selected_ships_only():
+    fl_wait = np.array([0, 0, 0, 0])
+    r = sim.simulate(_fleet4(), _one_berth(), np.zeros(200, bool), _lifo, fcfs_wait=fl_wait, cap_h=5)
+    f = sim.simulate(_fleet4(), _one_berth(), np.zeros(200, bool), sim.fcfs)
+    total = ex.metrics(r, f)["cap_violations"]
+    assert total > 0
+    sel = np.zeros(4, bool)
+    assert ex.metrics(r, f, sel=~sel)["cap_violations"] == total
+    viol = r.cap_violated
+    assert ex.metrics(r, f, sel=~viol)["cap_violations"] == 0
+    assert ex.metrics(r, f, sel=viol)["cap_violations"] == total
+
+
+def _fleet4():
+    from tests.test_sim import ships
+    return ships([0, 1, 2, 3], [10, 10, 10, 10])
+
+
+def _one_berth():
+    from tests.test_sim import one_berth
+    return one_berth()
+
+
+def _lifo(t, queue, fleet):
+    return queue[-1]
