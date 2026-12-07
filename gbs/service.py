@@ -67,7 +67,7 @@ def observed_mask(iv: pd.DataFrame, t0: pd.Timestamp, n_hours: int) -> np.ndarra
     s = np.floor((iv["start"] - t0).dt.total_seconds().to_numpy() / 3600).astype(int)
     e = np.ceil((iv["end"] - t0).dt.total_seconds().to_numpy() / 3600).astype(int)
     for a, b in zip(s, e):
-        m[max(a, 0):min(b, n_hours)] = True
+        m[max(a, 0):max(min(b, n_hours), 0)] = True
     return m
 
 

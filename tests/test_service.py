@@ -39,3 +39,9 @@ def test_observed_mask_marks_any_reported_rain_hour():
     iv = pd.DataFrame({"start": pd.to_datetime(["2022-01-01 02:30"]), "end": pd.to_datetime(["2022-01-01 04:00"])})
     m = sv.observed_mask(iv, t0, 6)
     assert m.tolist() == [False, False, True, True, False, False]
+
+
+def test_observed_mask_ignores_interval_before_t0():
+    t0 = pd.Timestamp("2022-01-01 00:00")
+    iv = pd.DataFrame({"start": pd.to_datetime(["2021-12-31 20:00"]), "end": pd.to_datetime(["2021-12-31 22:00"])})
+    assert not sv.observed_mask(iv, t0, 6).any()
