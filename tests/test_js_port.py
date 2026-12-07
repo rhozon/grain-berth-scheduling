@@ -69,3 +69,15 @@ def test_js_matches_python_on_three_real_years(tmp_path, k_days):
     js = _run_js(tmp_path, _case(block, mask, k_days, 3))
     for name in RULES:
         assert np.array_equal(np.array(js[name]), np.array(py[name])), name
+
+
+def test_precomputed_rules_force_the_observed_setting():
+    code = ("const G=require('./site/core.js');const out=["
+            "G.setting('spt',4,1.1),G.setting('fcfs',4,1),G.setting('rl',4,1.1),"
+            "G.setting('rolling_perfect',3,1.1),G.setting('ceiling',4,1),G.setting('hist',4,1.1)];"
+            "process.stdout.write(JSON.stringify(out));")
+    r = json.loads(subprocess.run(["node", "-e", code], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+    assert r[0] == {"nb": 4, "sp": 1.1, "locked": False}
+    assert r[1] == {"nb": 4, "sp": 1, "locked": False}
+    for x in r[2:]:
+        assert x == {"nb": 3, "sp": 1, "locked": True}

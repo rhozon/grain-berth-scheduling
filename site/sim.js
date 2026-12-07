@@ -21,7 +21,7 @@
     rn: { fcfs: 'Ordem de chegada', spt: 'Menor tempo no berço primeiro', max_tons: 'Maior carga primeiro', ready_first: 'Carga pronta há mais tempo primeiro',
       rl: 'Q-learning (escolhe a regra)', rolling_none: 'Plano MILP sem previsão de chuva', rolling_perfect: 'Plano MILP com a chuva certa', ceiling: 'Teto (chuva e chegadas conhecidas)',
       hist: 'Ordem histórica (registros da ANTAQ)' },
-    pre: 'pré-calculada', liveNote: 'Ordem de chegada, menor tempo e maior carga rodam no seu navegador. As outras regras precisam de solver ou treino e vêm pré-calculadas, com 3 berços e a velocidade observada.',
+    pre: 'pré-calculada', liveNote: 'Ordem de chegada, menor tempo e maior carga rodam no seu navegador. As outras regras precisam de solver ou treino e vêm pré-calculadas, com 3 berços e a velocidade observada; com elas e com a ordem histórica, berços e velocidade ficam travados nesse cenário, inclusive na referência de ordem de chegada.',
     cMean: 'Espera média no ano', cFcfs: 'Ordem de chegada, mesmo cenário', cObs: 'Espera observada no ano', cQueue: 'Navios na fila agora', cRain: 'Horas paradas por chuva no ano',
     days: 'dias', ships: 'navios',
     lgWait: 'aguardando berço (carga pronta)', lgCargo: 'aguardando carga', lgSoy: 'soja', lgCorn: 'milho', lgMeal: 'farelo', lgStop: 'hora parada por chuva',
@@ -62,7 +62,7 @@
     rn: { fcfs: 'First come, first served', spt: 'Shortest time at berth first', max_tons: 'Largest cargo first', ready_first: 'Cargo ready longest first',
       rl: 'Q-learning (picks the rule)', rolling_none: 'MILP plan, no rain forecast', rolling_perfect: 'MILP plan, true rain', ceiling: 'Ceiling (rain and arrivals known)',
       hist: 'Historical order (ANTAQ records)' },
-    pre: 'precomputed', liveNote: 'First come first served, shortest first and largest first run in your browser. The other rules need a solver or training and are precomputed, with 3 berths and the observed loading speed.',
+    pre: 'precomputed', liveNote: 'First come first served, shortest first and largest first run in your browser. The other rules need a solver or training and are precomputed, with 3 berths and the observed loading speed; with them and with the historical order, berths and speed are locked to that setting, the first come first served reference included.',
     cMean: 'Mean wait in the year', cFcfs: 'First come first served, same setting', cObs: 'Observed wait in the year', cQueue: 'Ships waiting now', cRain: 'Hours stopped by rain in the year',
     days: 'days', ships: 'ships',
     lgWait: 'waiting for a berth (cargo ready)', lgCargo: 'waiting for cargo', lgSoy: 'soybeans', lgCorn: 'corn', lgMeal: 'soybean meal', lgStop: 'hour stopped by rain',
@@ -171,20 +171,21 @@
   }
 
   function compute() {
-    var f = fleetFor(S.k, S.sp), r;
-    FC = G.simulate(f, S.nb, MASK, G.rules.fcfs);
-    if (LIVE[S.rule]) r = G.simulate(f, S.nb, MASK, G.rules[LIVE[S.rule]]);
-    else if (S.rule === 'hist') r = replay(f, Float64Array.from(D.ships.b), S.nb);
+    var st = G.setting(S.rule, S.nb, S.sp), f = fleetFor(S.k, st.sp), r;
+    FC = G.simulate(f, st.nb, MASK, G.rules.fcfs);
+    if (LIVE[S.rule]) r = G.simulate(f, st.nb, MASK, G.rules[LIVE[S.rule]]);
+    else if (S.rule === 'hist') r = replay(f, Float64Array.from(D.ships.b), st.nb);
     else {
       var w = D.waits[S.k][S.rule], b = new Float64Array(f.n);
       for (var i = 0; i < f.n; i++) b[i] = D.ships.a[i] + w[i];
       r = replay(f, b, 3);
     }
-    RUN = { f: f, r: r, nb: LIVE[S.rule] || S.rule === 'hist' ? S.nb : 3 };
+    RUN = { f: f, r: r, nb: st.nb };
+    if (nbSel) { nbSel.disabled = spSel.disabled = st.locked; nbSel.value = String(st.nb); spSel.value = String(st.sp); }
   }
 
   // ------------------------------------------------------------ live queue
-  var stage, cardsBox, clock, slider, playBtn;
+  var stage, cardsBox, clock, slider, playBtn, nbSel, spSel;
   function yearWaits(r, y) {
     var out = [];
     for (var i = 0; i < D.ships.a.length; i++) if (D.ships.y[i] === y) out.push((r.berthed[i] - D.ships.a[i]) / 24);
@@ -271,8 +272,8 @@
       ctl(T.rule, select(ruleOpts, S.rule, function (v) { S.rule = v; refresh(); })),
       ctl(T.year, select(years, S.year, function (v) { S.year = Number(v); S.t = yearStart(S.year); refresh(); })),
       ctl(T.k, select(ks, S.k, function (v) { S.k = v; refresh(); })),
-      ctl(T.berths, select([[3, T.b3], [4, T.b4]], S.nb, function (v) { S.nb = Number(v); refresh(); })),
-      ctl(T.speedL, select([[1, T.sp1], [1.1, T.sp11]], S.sp, function (v) { S.sp = Number(v); refresh(); }))]));
+      ctl(T.berths, nbSel = select([[3, T.b3], [4, T.b4]], S.nb, function (v) { S.nb = Number(v); refresh(); })),
+      ctl(T.speedL, spSel = select([[1, T.sp1], [1.1, T.sp11]], S.sp, function (v) { S.sp = Number(v); refresh(); }))]));
     body.appendChild(el('p', { 'class': 'gbs-note', text: T.liveNote }));
     cardsBox = el('div', { 'class': 'gbs-cards' }); body.appendChild(cardsBox);
     playBtn = el('button', { 'class': 'main', type: 'button', text: T.play, onclick: play });

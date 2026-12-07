@@ -17,7 +17,7 @@ Case study page: <https://rhozon.github.io/portfolio/grain-berth-scheduling.html
 | `tools/fetch_antaq.py` | Reads the needed ANTAQ tables from the Zenodo mirror by HTTP range requests |
 | `tools/fetch_inmet.py` | INMET hourly station files for Paraná and Santa Catarina |
 | `tools/gate_report.py` | The data gate: corridor counts, port totals, rain coverage (`docs/data-gate.md`) |
-| `gbs/data.py` | Corridor grain berthings, rain stoppages per ship, hourly rain (UTC to local, gaps filled) |
+| `gbs/data.py` | Corridor grain berthings, rain stoppages per ship, hourly rain (UTC to local; gaps filled from the backup station, then by drawing an hour of the same month and hour from 2018-2021) |
 | `gbs/service.py` | Time at berth: overheads, dry loading hours, rain stop mask, cargo readiness |
 | `gbs/sim.py` | Event simulation of the anchorage queue and the berths on an hourly grid, with an optional wait cap |
 | `gbs/calibrate.py` | Rain rule fitted to the reported rain stoppages; observed against simulated waits |
@@ -67,8 +67,9 @@ unberthing overhead. Loading stops in an hour with 0.2 mm or more at A873, plus 
 2018-2021 to the reported rain stoppages, checked on 2022-2024). Berths are interchangeable and never idle while
 a ship waits. Arrivals are taken as given.
 
-With the historical order and k = 0, the simulation reproduces the observed waits by season in both periods
-(Kolmogorov-Smirnov distance at most 0.03).
+With the historical order and k = 0 no ship can berth before it did in history, so this check tests the time
+at berth (overheads, dry loading hours, rain rule), not the queue: the simulated waits by season stay on the
+observed ones in both periods (Kolmogorov-Smirnov distance at most 0.03).
 
 ## Results
 
@@ -76,31 +77,35 @@ Mean wait in days on the test years 2022-2024 (959 ships), the whole 2018-2024 q
 
 | Cargo ready | First come | Shortest first | Largest first | Q-learning | MILP, no forecast | MILP, true rain | Ceiling |
 |---|---|---|---|---|---|---|---|
-| at historical berthing (k = 0) | 25.32 | 25.33 | 25.31 | 25.32 | 25.32 | 25.32 | 25.32 |
-| 7 days before | 20.28 | 20.10 | 20.36 | 20.27 | 20.18 | 20.17 | 20.06 |
-| 14 days before | 15.84 | 15.50 | 16.10 | 15.75 | 15.79 | 15.67 | 15.41 |
-| on arrival (k = ∞) | 8.02 | 5.85 | 8.73 | 7.06 | 6.17 | 5.70 | 5.57 |
+| at historical berthing (k = 0) | 25.31 | 25.31 | 25.30 | 25.30 | 25.31 | 25.31 | 25.30 |
+| 7 days before | 20.24 | 20.06 | 20.33 | 20.08 | 20.14 | 20.12 | 20.03 |
+| 14 days before | 15.70 | 15.41 | 15.95 | 15.74 | 15.73 | 15.58 | 15.30 |
+| on arrival (k = ∞) | 7.41 | 5.43 | 8.22 | 6.96 | 5.77 | 5.33 | 5.12 |
 
-1. **The queue is for cargo, not for berths.** With cargo ready only when the ship berthed in history, no
+1. **The queue is not for berths.** With cargo ready only when the ship berthed in history, no
    order moves the mean wait by more than 0.02 days. With cargo ready on arrival, first come first served
-   would have cut the mean wait of 2022-2024 from 25.3 to 8.0 days.
-2. **Order matters only once cargo is ready.** On arrival, shortest time at berth first saves 2.2 days per
-   ship and gets most of the ceiling's gain, but it is unfair: 163 ships wait longer than under first come
+   would have cut the mean wait of 2022-2024 from 25.3 to 7.4 days. Cargo reaching the terminal is the likely
+   main cause of the rest, but the records cannot separate it from line-up rules, documents, tide windows or
+   the ships' own readiness.
+2. **Order matters only once cargo is ready.** On arrival, shortest time at berth first saves 2.0 days per
+   ship and gets 87% of the ceiling's gain, but it is unfair: 160 ships wait longer than under first come
    first served, by 17 days on average, and the longest wait goes from 47 to 187 days. A cap of three days
-   over the first come first served wait brings the longest wait back to 51 days and keeps 0.8 of the 2.2
-   days.
-3. **Rain information is worth little for the order.** The MILP plan that knows the rain beats the same plan
-   without a forecast by 0.47 days per ship (cargo ready on arrival) and by 0.02 days (cargo 7 days before),
-   but beats the shortest-first rule, which uses no forecast, by only 0.15 days. A noisy forecast lands in
-   between.
+   over the first come first served wait brings the longest wait back to 51 days and keeps 0.7 of the 2.0
+   days. The cap is a priority, not a hard limit: with every berth busy a ship can pass it, which happened to
+   230 of the 959 test-year ships.
+3. **Rain information is worth little for the order.** With cargo ready on arrival, the MILP plan that knows
+   the rain beats the same plan without a forecast by 0.44 days per ship, and a noisy forecast lands in
+   between (gains of 1.67 to 1.99 days across noise levels and seeds, against 1.64 and 2.08). It beats the
+   shortest-first rule, which uses no forecast, by only 0.09 days. With cargo 7 days before berthing every
+   version gains 0.08 to 0.12 days, and the differences are within the spread between seeds.
 4. **Rain matters for capacity.** Giving every year the rain of the driest harvest (2020) or of the wettest
    (2023) moves the first come first served mean wait over 2018-2024 from 5.2 to 8.2 days (cargo ready on
-   arrival). One more berth takes it to 1.3 days; loading 10% faster to 4.3.
-5. **The Q-learning selector** trained on 2018-2021 gets 0.96 days on the test years, less than half of what
-   shortest first gets alone.
+   arrival). One more berth takes it from 6.7 to 1.1 days; loading 10% faster to 3.9.
+5. **The Q-learning selector** trained on 2018-2021 gets 0.45 days on the test years, less than a quarter of
+   what shortest first gets alone.
 
-In money, as a scenario only: shortest first with cargo ready on arrival saves about 700 ship-days a year,
-US$ 7 to 17 million at US$ 10,000 to 25,000 per ship-day.
+In money, as a scenario only: shortest first with cargo ready on arrival saves about 630 ship-days a year,
+US$ 6 to 16 million at US$ 10,000 to 25,000 per ship-day.
 
 Every number, including all years, p90, ships made worse and cap violations, is in `results/`.
 

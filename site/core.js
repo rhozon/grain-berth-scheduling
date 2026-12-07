@@ -94,7 +94,14 @@
     return { wait: wait, berthed: berthed, done: done, berth: where, order: order };
   }
 
+  /* Live rules run in the browser on any setting; every other rule was computed with 3 berths at the
+     observed loading speed, so it and its first come first served reference use that setting. */
+  var LIVE_RULES = { fcfs: 1, spt: 1, max_tons: 1 };
+  function setting(rule, nb, sp) {
+    return LIVE_RULES[rule] ? { nb: nb, sp: sp, locked: false } : { nb: 3, sp: 1, locked: true };
+  }
+
   var api = { unpackBits: unpackBits, fleet: fleet, finishTime: finishTime, occupancyEnd: occupancyEnd,
-    rules: rules, simulate: simulate, fcfs: rules.fcfs, spt: rules.spt, maxTons: rules.maxTons };
+    rules: rules, simulate: simulate, setting: setting, fcfs: rules.fcfs, spt: rules.spt, maxTons: rules.maxTons };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else glob.GBS = api;
 })(this);
