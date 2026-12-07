@@ -1,0 +1,15 @@
+{
+  "rule": {
+    "theta_mm": 0.2,
+    "pre_h": 2,
+    "post_h": 0
+  },
+  "station": "A873",
+  "backup": "A851",
+  "rmse_h_fit": 8.551510940605521,
+  "rmse_h_test": 8.485856051424694,
+  "corr_fit": 0.9164519977370505,
+  "corr_test": 0.9657814207625702,
+  "mean_rain_h_obs": 16.49466933570581,
+  "mean_rain_h_pred": 15.25711743772242
+}
